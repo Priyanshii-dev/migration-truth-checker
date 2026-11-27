@@ -1,0 +1,91 @@
+{
+  "tables": [
+    {
+      "source": { "table": "public.customers", "key": "id" },
+      "target": { "table": "public.clients" },
+      "columns": [
+        { "source": "full_name", "target": "name", "type": "string" },
+        { "source": "email", "type": "string" },
+        { "source": "phone", "target": "mobile", "type": "string" },
+        { "source": "is_active", "type": "boolean" },
+        { "source": "credit_limit", "type": "number" },
+        { "source": "joined_at", "type": "date" },
+        { "source": "preferences", "type": "json" }
+      ]
+    },
+    {
+      "source": { "table": "public.products", "key": "id" },
+      "target": { "table": "public.items" },
+      "columns": [
+        { "source": "sku", "type": "string" },
+        { "source": "title", "target": "name", "type": "string" },
+        { "source": "price", "target": "unit_price", "type": "number" },
+        { "source": "stock", "type": "number" },
+        { "source": "is_published", "type": "boolean" },
+        { "source": "attributes", "type": "json" },
+        { "source": "created_at", "type": "date" }
+      ]
+    },
+    {
+      "source": { "table": "public.orders", "key": "id" },
+      "target": { "table": "public.orders" },
+      "columns": [
+        { "source": "customer_id", "type": "number" },
+        { "source": "status", "type": "string" },
+        { "source": "total_amount", "target": "grand_total", "type": "number" },
+        { "source": "placed_at", "type": "date" },
+        { "source": "shipped_at", "type": "date" },
+        { "source": "notes", "type": "string" },
+        { "source": "metadata", "type": "json" }
+      ]
+    },
+    {
+      "source": { "table": "public.order_items", "key": "id" },
+      "target": { "table": "public.order_items" },
+      "columns": [
+        { "source": "order_id", "type": "number" },
+        { "source": "product_id", "type": "number" },
+        { "source": "quantity", "type": "number" },
+        { "source": "unit_price", "type": "number" },
+        { "source": "discount", "type": "number" }
+      ]
+    },
+    {
+      "source": { "table": "public.employees", "key": "id" },
+      "target": { "table": "public.employees" },
+      "columns": [
+        { "source": "employee_code", "type": "string" },
+        { "source": "first_name", "type": "string" },
+        { "source": "last_name", "type": "string" },
+        { "source": "department", "type": "string" },
+        { "source": "salary", "type": "number" },
+        { "source": "hired_on", "type": "date" },
+        { "source": "is_manager", "type": "boolean" },
+        { "source": "skills", "type": "json" }
+      ]
+    },
+    {
+      "source": { "table": "public.invoices", "key": "invoice_no" },
+      "target": { "table": "public.invoices" },
+      "columns": [
+        { "source": "order_id", "type": "number" },
+        { "source": "amount_due", "type": "number" },
+        { "source": "paid", "type": "boolean" },
+        { "source": "due_date", "type": "date" },
+        { "source": "issued_at", "type": "date" }
+      ]
+    },
+    {
+      "source": { "table": "public.reviews", "key": "id" },
+      "target": { "table": "public.reviews" },
+      "columns": [
+        { "source": "product_id", "type": "number" },
+        { "source": "customer_id", "type": "number" },
+        { "source": "rating", "type": "number" },
+        { "source": "comment", "type": "string" },
+        { "source": "created_at", "type": "date" }
+      ]
+    }
+  ]
+}
+

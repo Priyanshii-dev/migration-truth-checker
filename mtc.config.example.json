@@ -1,0 +1,17 @@
+{
+  "tables": [
+    {
+      "source": { "table": "public.users", "key": "id" },
+      "target": { "table": "public.users", "key": "id" },
+      "columns": [
+        { "source": "name", "type": "string" },
+        { "source": "email", "type": "string" },
+        { "source": "age", "type": "number" },
+        { "source": "is_active", "type": "boolean" },
+        { "source": "created_at", "type": "date" },
+        { "source": "preferences", "type": "json" },
+        { "source": "full_address", "target": "address", "type": "string" }
+      ]
+    }
+  ]
+}

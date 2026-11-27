@@ -1,0 +1,160 @@
+{
+  "tables": [
+    {
+      "source": {
+        "table": "public.employees",
+        "key": "id"
+      },
+      "columns": [
+        {
+          "source": "employee_code",
+          "type": "string"
+        },
+        {
+          "source": "first_name",
+          "type": "string"
+        },
+        {
+          "source": "last_name",
+          "type": "string"
+        },
+        {
+          "source": "department",
+          "type": "string"
+        },
+        {
+          "source": "salary",
+          "type": "number"
+        },
+        {
+          "source": "hired_on",
+          "type": "date"
+        },
+        {
+          "source": "is_manager",
+          "type": "boolean"
+        },
+        {
+          "source": "skills",
+          "type": "json"
+        }
+      ]
+    },
+    {
+      "source": {
+        "table": "public.invoices",
+        "key": "invoice_no"
+      },
+      "columns": [
+        {
+          "source": "order_id",
+          "type": "string"
+        },
+        {
+          "source": "amount_due",
+          "type": "number"
+        },
+        {
+          "source": "paid",
+          "type": "boolean"
+        },
+        {
+          "source": "due_date",
+          "type": "date"
+        },
+        {
+          "source": "issued_at",
+          "type": "date"
+        }
+      ]
+    },
+    {
+      "source": {
+        "table": "public.order_items",
+        "key": "id"
+      },
+      "columns": [
+        {
+          "source": "order_id",
+          "type": "string"
+        },
+        {
+          "source": "product_id",
+          "type": "number"
+        },
+        {
+          "source": "quantity",
+          "type": "number"
+        },
+        {
+          "source": "unit_price",
+          "type": "number"
+        },
+        {
+          "source": "discount",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "source": {
+        "table": "public.orders",
+        "key": "id"
+      },
+      "columns": [
+        {
+          "source": "customer_id",
+          "type": "number"
+        },
+        {
+          "source": "status",
+          "type": "string"
+        },
+        {
+          "source": "placed_at",
+          "type": "date"
+        },
+        {
+          "source": "shipped_at",
+          "type": "date"
+        },
+        {
+          "source": "notes",
+          "type": "string"
+        },
+        {
+          "source": "metadata",
+          "type": "json"
+        }
+      ]
+    },
+    {
+      "source": {
+        "table": "public.reviews",
+        "key": "id"
+      },
+      "columns": [
+        {
+          "source": "product_id",
+          "type": "number"
+        },
+        {
+          "source": "customer_id",
+          "type": "number"
+        },
+        {
+          "source": "rating",
+          "type": "number"
+        },
+        {
+          "source": "comment",
+          "type": "string"
+        },
+        {
+          "source": "created_at",
+          "type": "date"
+        }
+      ]
+    }
+  ]
+}
